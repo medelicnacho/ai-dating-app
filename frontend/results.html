@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulSync - Your Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="results-container">
+        <h1>Your Psychological Profile</h1>
+        <p class="subtitle">Based on how you showed up, not what you said about yourself.</p>
+        <div id="profile"></div>
+        <a href="chat.html"><button class="start-btn">Take Another Date</button></a>
+    </div>
+    <script>
+        const data = JSON.parse(localStorage.getItem('profile'));
+        document.getElementById('profile').innerHTML = `
+            <div class="card">
+                <h2>Attachment Style</h2>
+                <div class="badge">${data.attachment_style}</div>
+                <p>${data.attachment_description}</p>
+            </div>
+            <div class="card">
+                <h2>Communication Style</h2>
+                <div class="badge">${data.communication_style}</div>
+                <p>${data.communication_description}</p>
+            </div>
+            <div class="card">
+                <h2>Your Strengths</h2>
+                ${data.strengths.map(s => `<div class="tag">${s}</div>`).join('')}
+            </div>
+            <div class="card">
+                <h2>Growth Areas</h2>
+                ${data.growth_areas.map(s => `<div class="tag growth">${s}</div>`).join('')}
+            </div>
+            <div class="card">
+                <h2>Your Ideal Partner</h2>
+                <p>${data.ideal_partner}</p>
+            </div>
+            <div class="card summary">
+                <h2>Overall Summary</h2>
+                <p>${data.summary}</p>
+            </div>
+        `;
+    </script>
+</body>
+</html>
